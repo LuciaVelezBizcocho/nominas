@@ -1,0 +1,241 @@
+:root {
+    --verde: #4a7c6b;
+    --verde-oscuro: #386052;
+    --verde-claro: #e4ede9;
+    --verde-borde: #a9c4b8;
+
+    --gris-fondo: #eceeed;
+    --gris-borde: #cdd3d0;
+    --gris-texto: #2e3835;
+    --gris-suave: #5d6965;
+    --gris-boton: #6b7773;
+    --gris-boton-oscuro: #55605c;
+
+    --rojo: #9a3b3b;
+    --rojo-fondo: #f4e6e6;
+    --rojo-borde: #dcb3b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--gris-fondo);
+    color: var(--gris-texto);
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 28px 36px 32px;
+    border-radius: 10px;
+    border-top: 6px solid var(--verde);
+    box-shadow: 0 4px 14px rgba(46, 56, 53, 0.12);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 1.8rem;
+    color: var(--verde-oscuro);
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.2rem;
+    color: var(--verde-oscuro);
+}
+
+.mensaje {
+    color: var(--gris-suave);
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--gris-texto);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px 11px;
+    margin-top: 5px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    background: #fafbfa;
+    color: var(--gris-texto);
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(74, 124, 107, 0.2);
+    background: #fff;
+}
+
+input[readonly] {
+    background: #e9ecea;
+    color: var(--gris-suave);
+    cursor: not-allowed;
+}
+
+button {
+    margin-top: 18px;
+    margin-right: 8px;
+    padding: 10px 18px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: var(--verde-oscuro);
+}
+
+button.volver,
+a.volver {
+    background: var(--gris-boton);
+}
+
+button.volver:hover,
+a.volver:hover {
+    background: var(--gris-boton-oscuro);
+}
+
+a.volver {
+    display: inline-block;
+    margin-top: 18px;
+    margin-right: 8px;
+    padding: 10px 18px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+th {
+    background: var(--verde);
+    color: #fff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #f4f6f5;
+}
+
+tr:hover td {
+    background: var(--verde-claro);
+}
+
+td a {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+.info {
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    border: 1px solid var(--verde-borde);
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.error {
+    background: var(--rojo-fondo);
+    color: var(--rojo);
+    border: 1px solid var(--rojo-borde);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 16px;
+}
+
+.campo-error {
+    display: block;
+    margin-top: 4px;
+    color: var(--rojo);
+    font-size: 0.9rem;
+}
+
+.resultado {
+    background: var(--verde-claro);
+    border: 1px solid var(--verde-borde);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-top: 18px;
+}
+
+.resultado p {
+    margin: 4px 0;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+}
+
+.menu li {
+    margin: 10px 0;
+}
+
+.menu a {
+    display: block;
+    padding: 14px 18px;
+    background: var(--gris-fondo);
+    color: var(--gris-texto);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    border-left: 5px solid var(--verde);
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.menu a:hover {
+    background: var(--verde-claro);
+    border-left-color: var(--verde-oscuro);
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 16px 24px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

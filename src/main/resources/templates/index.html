@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de nóminas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Gestión de nóminas</h1>
+    <p class="mensaje">Selecciona una opción:</p>
+
+    <ul class="menu">
+        <li><a th:href="@{/empleados}">Mostrar todos los empleados</a></li>
+        <li><a th:href="@{/salario}">Consultar el salario de un empleado</a></li>
+        <li><a th:href="@{/empleados/buscar}">Buscar y modificar empleados</a></li>
+        <li><a th:href="@{/empleados/nuevo}">Añadir un empleado</a></li>
+        <li><a th:href="@{/swagger-ui.html}" target="_blank">Documentación de la API (Swagger)</a></li>
+    </ul>
+</div>
+</body>
+</html>

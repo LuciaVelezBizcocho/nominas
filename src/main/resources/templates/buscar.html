@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar empleados</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Buscar empleados</h1>
+
+    <p class="mensaje">Introduce uno o varios datos para realizar la búsqueda.</p>
+
+    <form th:action="@{/empleados/buscar}" method="get">
+        <input type="hidden" name="buscado" value="true">
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" th:value="${nombre}"
+               placeholder="Nombre del empleado">
+
+        <label for="dni">DNI:</label>
+        <input type="text" id="dni" name="dni" th:value="${dni}" maxlength="9"
+               placeholder="DNI del empleado">
+
+        <label for="sexo">Sexo:</label>
+        <select id="sexo" name="sexo">
+            <option value="">Todos</option>
+            <option value="M" th:selected="${sexo == 'M'}">Masculino</option>
+            <option value="F" th:selected="${sexo == 'F'}">Femenino</option>
+        </select>
+
+        <label for="categoria">Categoría:</label>
+        <input type="number" id="categoria" name="categoria" th:value="${categoria}"
+               min="1" max="10" placeholder="Entre 1 y 10">
+
+        <label for="anyos">Años trabajados:</label>
+        <input type="number" id="anyos" name="anyos" th:value="${anyos}"
+               min="0" placeholder="Años trabajados">
+
+        <button type="submit">Buscar empleados</button>
+    </form>
+
+    <div th:if="${buscado}">
+        <h2>Resultados</h2>
+
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>DNI</th>
+                <th>Sexo</th>
+                <th>Categoría</th>
+                <th>Años trabajados</th>
+                <th>Sueldo</th>
+                <th>Acciones</th>
+            </tr>
+            <tr th:each="e : ${resultados}">
+                <td th:text="${e.nombre}"></td>
+                <td th:text="${e.dni}"></td>
+                <td th:text="${e.sexo}"></td>
+                <td th:text="${e.categoria}"></td>
+                <td th:text="${e.anyos}"></td>
+                <td th:text="${e.sueldo != null ? e.sueldo + ' €' : '-'}"></td>
+                <td><a th:href="@{/empleados/{dni}/editar(dni=${e.dni})}">Editar</a></td>
+            </tr>
+        </table>
+
+        <p class="error" th:if="${#lists.isEmpty(resultados)}">No se han encontrado empleados.</p>
+    </div>
+
+    <a class="volver" th:href="@{/}">Volver al menú</a>
+</div>
+</body>
+</html>

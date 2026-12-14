@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar salario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Consultar salario de un empleado</h1>
+
+    <form th:action="@{/salario}" method="get">
+        <label for="dni">DNI del empleado:</label>
+        <input type="text" id="dni" name="dni" maxlength="9" required th:value="${dni}">
+        <button type="submit">Consultar salario</button>
+    </form>
+
+    <div class="resultado" th:if="${sueldo != null}">
+        <h2>Resultado de la consulta</h2>
+        <p>DNI: <strong th:text="${dni}"></strong></p>
+        <p>Salario: <strong th:text="${sueldo} + ' €'"></strong></p>
+    </div>
+
+    <div class="error" th:if="${dni != null and sueldo == null}">
+        No se ha encontrado ningún salario asociado a ese DNI.
+    </div>
+
+    <a class="volver" th:href="@{/}">Volver al menú</a>
+</div>
+</body>
+</html>

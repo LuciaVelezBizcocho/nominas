@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Se ha producido un error</h1>
+
+    <div class="error" th:text="${mensaje} ?: 'No se ha podido completar la operación.'"></div>
+
+    <a class="volver" href="javascript:history.back()">Volver</a>
+    <a class="volver" th:href="@{/}">Volver al menú</a>
+</div>
+</body>
+</html>
