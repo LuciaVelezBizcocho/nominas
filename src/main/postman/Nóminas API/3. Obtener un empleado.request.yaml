@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/12345678A"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('DNI correcto', () => pm.expect(pm.response.json().dni).to.eql('12345678A'));
+    language: text/javascript
+order: 3000

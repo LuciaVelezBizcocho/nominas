@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/99999999Z"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"dni":"99999999Z","nombre":"Prueba","sexo":"M","categoria":4,"anyos":6}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('Sueldo recalculado 140000', () => pm.expect(pm.response.json().sueldo).to.eql(140000));
+    language: text/javascript
+order: 9000

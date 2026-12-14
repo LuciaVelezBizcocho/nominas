@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/buscar?categoria=3"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('Todos de categoría 3', () => pm.response.json().forEach(e => pm.expect(e.categoria).to.eql(3)));
+    language: text/javascript
+order: 2000

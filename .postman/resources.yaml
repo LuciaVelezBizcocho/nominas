@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2922e6b4-70de-4d83-8e5a-e07f15b6ffdc
+
+localResources:
+  collections:
+    - ../src/main/postman/Nóminas API

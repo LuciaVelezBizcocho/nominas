@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"dni":"99999999Z","nombre":"Prueba","sexo":"M","categoria":4,"anyos":3}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      pm.test('Cabecera Location', () => pm.expect(pm.response.headers.has('Location')).to.be.true);
+      pm.test('Sueldo calculado 125000', () => pm.expect(pm.response.json().sueldo).to.eql(125000));
+    language: text/javascript
+order: 6000

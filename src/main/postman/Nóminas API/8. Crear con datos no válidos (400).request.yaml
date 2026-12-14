@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"dni":"88888888Y","nombre":"Error","sexo":"M","categoria":11,"anyos":1}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('400 Bad Request', () => pm.response.to.have.status(400));
+      pm.test('Informa del campo categoria', () => pm.expect(pm.response.json().errores).to.have.property('categoria'));
+    language: text/javascript
+order: 8000

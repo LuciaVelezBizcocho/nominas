@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"dni":"99999999Z","nombre":"Prueba","sexo":"M","categoria":4,"anyos":3}'
+scripts:
+  - type: afterResponse
+    code: pm.test('409 Conflict', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 7000
